@@ -24,13 +24,13 @@ export default function ContactPage() {
             href="mailto:smilesthroughstem@gmail.com"
             className="inline-flex rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-85"
           >
-            smilesthroughstem@gmail.com
+            Email: smilesthroughstem@gmail.com
           </Link>
           <a
             href="https://www.instagram.com/smilesthroughstem/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-6 py-3 font-bold text-foreground transition-colors hover:bg-secondary"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-85"
             aria-label="Follow Smiles Through STEM on Instagram (opens in a new tab)"
           >
             Instagram: @smilesthroughstem
