@@ -19,12 +19,23 @@ export default function ContactPage() {
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
           We would love to hear from future partners, volunteers, and supporters.
         </p>
-        <Link
-          href="mailto:smilesthroughstem@gmail.com"
-          className="mt-9 inline-flex rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-85"
-        >
-          smilesthroughstem@gmail.com
-        </Link>
+        <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <Link
+            href="mailto:smilesthroughstem@gmail.com"
+            className="inline-flex rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-85"
+          >
+            Email: smilesthroughstem@gmail.com
+          </Link>
+          <a
+            href="https://www.instagram.com/smilesthroughstem/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground transition-opacity hover:opacity-85"
+            aria-label="Follow Smiles Through STEM on Instagram (opens in a new tab)"
+          >
+            Instagram: @smilesthroughstem
+          </a>
+        </div>
       </section>
     </main>
   )
