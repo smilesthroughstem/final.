@@ -31,50 +31,34 @@ export default async function ProjectsPage() {
             <TabsTrigger value="kits" className="rounded-full px-5 py-2.5 sm:px-8">About the Kits</TabsTrigger>
           </TabsList>
           <TabsContent value="timeline">
-            <div className="relative mx-auto max-w-5xl">
-              <div aria-hidden="true" className="absolute top-3 bottom-3 left-3 w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" />
-              <div className="flex flex-col gap-12 md:gap-16">
-                {timeline.map((entry, index) => {
+            <div className="mx-auto max-w-6xl">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {timeline.map((entry) => {
                   const item = entry.data
 
                   return (
-                  <article key={entry.slug} className="relative grid pl-10 md:grid-cols-2 md:pl-0">
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-2 left-3 size-4 -translate-x-1/2 rounded-full border-4 border-background bg-primary ring-2 ring-primary/20 md:left-1/2"
-                    />
-                    <div
-                      className={
-                        index % 2 === 0
-                          ? 'md:col-start-1 md:pr-12 md:text-right'
-                          : 'md:col-start-2 md:pl-12'
-                      }
+                    <article
+                      key={entry.slug}
+                      className="overflow-hidden rounded-2xl border border-border bg-background"
                     >
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{item.date}</p>
-                      <h2 className="mt-2 font-heading text-lg font-extrabold leading-snug text-balance sm:text-xl">
-                        {item.detail}
-                      </h2>
-                      <div className={index % 2 === 0 ? 'mt-4 md:ml-auto' : 'mt-4'}>
-                        {item.image ? (
-                          <div
-                            className={
-                              index % 2 === 0
-                                ? 'ml-0 max-w-72 overflow-hidden rounded-2xl bg-muted md:ml-auto'
-                                : 'max-w-72 overflow-hidden rounded-2xl bg-muted'
-                            }
-                          >
-                            <Image
-                              src={item.image}
-                              alt={item.imageAlt || item.detail}
-                              width={1000}
-                              height={750}
-                              className="aspect-[4/3] w-full object-cover"
-                            />
-                          </div>
-                        ) : null}
+                      {item.image ? (
+                        <div className="aspect-[4/3] w-full overflow-hidden bg-muted">
+                          <Image
+                            src={item.image}
+                            alt={item.imageAlt || item.detail}
+                            width={1000}
+                            height={750}
+                            className="size-full object-cover"
+                          />
+                        </div>
+                      ) : null}
+                      <div className="p-5 sm:p-6">
+                        <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{item.date}</p>
+                        <h2 className="mt-2 font-heading text-lg font-extrabold leading-snug text-balance sm:text-xl">
+                          {item.detail}
+                        </h2>
                       </div>
-                    </div>
-                  </article>
+                    </article>
                   )
                 })}
               </div>
