@@ -1,20 +1,16 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { cms } from '@/lib/cms'
 
 export const metadata: Metadata = {
   title: 'Projects | Smiles Through STEM',
   description: 'Follow the Smiles Through STEM project timeline and learn about the kits.',
 }
 
-const timeline = [
-  { date: 'June 2024', detail: '10 STEM kits donated to children receiving dialysis at Dialysis Clinic Inc (DCI)' },
-  { date: 'July 2024', detail: '90 STEM kits donated to Vanderbilt Children’s Hospital' },
-  { date: 'July 2026', detail: '30 STEM kits donated to Mercy Community Healthcare' },
-  { date: 'August 2026', detail: '70 STEM kits donated to Vanderbilt Children’s Hospital' },
-]
+export default async function ProjectsPage() {
+  const timeline = (await cms.getEntries('projects')).sort((a, b) => a.data.order - b.data.order)
 
-export default function ProjectsPage() {
   return (
     <main>
       <section
@@ -38,8 +34,11 @@ export default function ProjectsPage() {
             <div className="relative mx-auto max-w-5xl">
               <div aria-hidden="true" className="absolute top-3 bottom-3 left-3 w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" />
               <div className="flex flex-col gap-12 md:gap-16">
-                {timeline.map((item, index) => (
-                  <article key={`${item.date}-${index}`} className="relative grid pl-10 md:grid-cols-2 md:pl-0">
+                {timeline.map((entry, index) => {
+                  const item = entry.data
+
+                  return (
+                  <article key={entry.slug} className="relative grid pl-10 md:grid-cols-2 md:pl-0">
                     <span
                       aria-hidden="true"
                       className="absolute top-2 left-3 size-4 -translate-x-1/2 rounded-full border-4 border-background bg-primary ring-2 ring-primary/20 md:left-1/2"
@@ -56,34 +55,19 @@ export default function ProjectsPage() {
                         {item.detail}
                       </h2>
                       <div className={index % 2 === 0 ? 'mt-4 md:ml-auto' : 'mt-4'}>
-                        {index === 0 ? (
-                          <div className="ml-0 max-w-72 overflow-hidden rounded-2xl bg-muted md:ml-auto">
+                        {item.image ? (
+                          <div
+                            className={
+                              index % 2 === 0
+                                ? 'ml-0 max-w-72 overflow-hidden rounded-2xl bg-muted md:ml-auto'
+                                : 'max-w-72 overflow-hidden rounded-2xl bg-muted'
+                            }
+                          >
                             <Image
-                              src="/images/img-8711.jpg"
-                              alt="Smiles Through STEM kits prepared for the June 2024 donation"
-                              width={768}
-                              height={576}
-                              className="aspect-[4/3] w-full object-cover"
-                              priority
-                            />
-                          </div>
-                        ) : index === 1 ? (
-                          <div className="max-w-72 overflow-hidden rounded-2xl bg-muted">
-                            <Image
-                              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_2303%20%281%29%20%281%29-TRHD9QbSh7bsVrEHz3hk0uTs5tfKYJ.jpg"
-                              alt="Smiles Through STEM donation drop-off at Vanderbilt Children’s Hospital"
-                              width={1008}
-                              height={756}
-                              className="aspect-[4/3] w-full object-cover"
-                            />
-                          </div>
-                        ) : index === 2 ? (
-                          <div className="ml-0 max-w-72 overflow-hidden rounded-2xl bg-muted md:ml-auto">
-                            <Image
-                              src="/images/mercy-community-healthcare-july-2026.png"
-                              alt="Smiles Through STEM delivering kits to Mercy Community Healthcare in July 2026"
-                              width={590}
-                              height={719}
+                              src={item.image}
+                              alt={item.imageAlt || item.detail}
+                              width={1000}
+                              height={750}
                               className="aspect-[4/3] w-full object-cover"
                             />
                           </div>
@@ -91,7 +75,8 @@ export default function ProjectsPage() {
                       </div>
                     </div>
                   </article>
-                ))}
+                  )
+                })}
               </div>
             </div>
           </TabsContent>
