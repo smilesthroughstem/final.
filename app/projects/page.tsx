@@ -10,9 +10,6 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
   const timeline = (await cms.getEntries('projects')).sort((a, b) => a.data.order - b.data.order)
-  const timelineRows = Array.from({ length: Math.ceil(timeline.length / 2) }, (_, row) =>
-    timeline.slice(row * 2, row * 2 + 2),
-  )
 
   return (
     <main>
@@ -37,51 +34,47 @@ export default async function ProjectsPage() {
             <div className="relative mx-auto max-w-5xl">
               <div
                 aria-hidden="true"
-                className="absolute top-2 bottom-2 left-3 w-px bg-primary/30 sm:hidden"
+                className="absolute top-0 bottom-0 left-0 w-px bg-primary/35 sm:left-1/2 sm:-translate-x-1/2"
               />
-              <div className="space-y-8 sm:space-y-10">
-                {timelineRows.map((row, rowIndex) => (
-                  <div key={rowIndex} className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-8 sm:pt-10">
-                    <div
-                      aria-hidden="true"
-                      className="absolute top-4 right-1/4 left-1/4 hidden h-px bg-primary/35 sm:block"
-                    />
-                    {row.map((entry) => {
-                      const item = entry.data
+              <div className="space-y-8">
+                {timeline.map((entry, index) => {
+                  const item = entry.data
 
-                      return (
-                        <article key={entry.slug} className="relative pl-8 sm:pl-0">
-                          <span
-                            aria-hidden="true"
-                            className="absolute top-4 left-2 z-10 size-3 -translate-x-1/2 rounded-full border-2 border-background bg-primary ring-1 ring-primary/30 sm:top-[-1.55rem] sm:left-1/2"
-                          />
-                          <div className="flex min-h-36 overflow-hidden rounded-2xl border border-border/80 bg-background shadow-sm transition-shadow hover:shadow-md">
-                            {item.image ? (
-                              <div className="relative w-[38%] shrink-0 overflow-hidden bg-muted sm:w-[36%]">
-                                <Image
-                                  src={item.image}
-                                  alt={item.imageAlt || item.detail}
-                                  width={640}
-                                  height={480}
-                                  className="absolute inset-0 size-full object-cover"
-                                />
-                              </div>
-                            ) : null}
-                            <div className="flex min-w-0 flex-1 flex-col justify-center p-3 sm:p-4">
-                              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-primary sm:text-xs">
-                                {item.date}
-                              </p>
-                              <h2 className="mt-1.5 font-heading text-sm font-extrabold leading-snug text-balance sm:text-base">
-                                {item.detail}
-                              </h2>
-                              <div aria-hidden="true" className="mt-3 h-0.5 w-8 rounded-full bg-primary/35" />
-                            </div>
+                  return (
+                    <article key={entry.slug} className="relative grid grid-cols-1 items-center sm:grid-cols-2">
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-1/2 left-0 z-10 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-primary ring-1 ring-primary/30 sm:left-1/2"
+                      />
+                      <div
+                        className={`flex min-h-36 overflow-hidden rounded-2xl border border-border/80 bg-background shadow-sm transition-shadow hover:shadow-md ${
+                          index % 2 === 0 ? 'sm:col-start-1' : 'sm:col-start-2'
+                        }`}
+                      >
+                        {item.image ? (
+                          <div className="relative w-[34%] shrink-0 overflow-hidden bg-muted sm:w-[36%]">
+                            <Image
+                              src={item.image}
+                              alt={item.imageAlt || item.detail}
+                              width={640}
+                              height={480}
+                              className="absolute inset-0 size-full object-cover"
+                            />
                           </div>
-                        </article>
-                      )
-                    })}
-                  </div>
-                ))}
+                        ) : null}
+                        <div className="flex min-w-0 flex-1 flex-col justify-center p-3 sm:p-4">
+                          <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-primary sm:text-xs">
+                            {item.date}
+                          </p>
+                          <h2 className="mt-1.5 font-heading text-sm font-extrabold leading-snug text-balance sm:text-base">
+                            {item.detail}
+                          </h2>
+                          <div aria-hidden="true" className="mt-3 h-0.5 w-8 rounded-full bg-primary/35" />
+                        </div>
+                      </div>
+                    </article>
+                  )
+                })}
               </div>
             </div>
           </TabsContent>
