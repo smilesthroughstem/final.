@@ -52,7 +52,7 @@ export default async function ProjectsPage() {
                         }`}
                       >
                         {item.image ? (
-                          <div className="relative w-[34%] shrink-0 overflow-hidden bg-muted sm:w-[36%]">
+                          <div className="relative w-[42%] shrink-0 overflow-hidden bg-muted sm:w-[42%]">
                             <Image
                               src={item.image}
                               alt={item.imageAlt || item.detail}
