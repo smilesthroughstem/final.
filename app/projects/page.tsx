@@ -32,49 +32,47 @@ export default async function ProjectsPage() {
           </TabsList>
           <TabsContent value="timeline">
             <div className="relative mx-auto max-w-5xl">
-              <div aria-hidden="true" className="absolute top-3 bottom-3 left-3 w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" />
-              <div className="flex flex-col gap-12 md:gap-16">
+              <div
+                aria-hidden="true"
+                className="absolute top-0 bottom-0 left-0 w-px bg-primary/35 sm:left-1/2 sm:-translate-x-1/2"
+              />
+              <div className="space-y-8">
                 {timeline.map((entry, index) => {
                   const item = entry.data
 
                   return (
-                  <article key={entry.slug} className="relative grid pl-10 md:grid-cols-2 md:pl-0">
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-2 left-3 size-4 -translate-x-1/2 rounded-full border-4 border-background bg-primary ring-2 ring-primary/20 md:left-1/2"
-                    />
-                    <div
-                      className={
-                        index % 2 === 0
-                          ? 'md:col-start-1 md:pr-12 md:text-right'
-                          : 'md:col-start-2 md:pl-12'
-                      }
-                    >
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{item.date}</p>
-                      <h2 className="mt-2 font-heading text-lg font-extrabold leading-snug text-balance sm:text-xl">
-                        {item.detail}
-                      </h2>
-                      <div className={index % 2 === 0 ? 'mt-4 md:ml-auto' : 'mt-4'}>
+                    <article key={entry.slug} className="relative grid grid-cols-1 items-center sm:grid-cols-2">
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-1/2 left-0 z-10 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-primary ring-1 ring-primary/30 sm:left-1/2"
+                      />
+                      <div
+                        className={`flex min-h-36 overflow-hidden rounded-2xl border border-border/80 bg-background shadow-sm transition-shadow hover:shadow-md ${
+                          index % 2 === 0 ? 'sm:col-start-1' : 'sm:col-start-2'
+                        }`}
+                      >
                         {item.image ? (
-                          <div
-                            className={
-                              index % 2 === 0
-                                ? 'ml-0 max-w-72 overflow-hidden rounded-2xl bg-muted md:ml-auto'
-                                : 'max-w-72 overflow-hidden rounded-2xl bg-muted'
-                            }
-                          >
+                          <div className="relative w-[42%] shrink-0 overflow-hidden bg-muted sm:w-[42%]">
                             <Image
                               src={item.image}
                               alt={item.imageAlt || item.detail}
-                              width={1000}
-                              height={750}
-                              className="aspect-[4/3] w-full object-cover"
+                              width={640}
+                              height={480}
+                              className="absolute inset-0 size-full object-cover"
                             />
                           </div>
                         ) : null}
+                        <div className="flex min-w-0 flex-1 flex-col justify-center p-3 sm:p-4">
+                          <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-primary sm:text-xs">
+                            {item.date}
+                          </p>
+                          <h2 className="mt-1.5 font-heading text-sm font-extrabold leading-snug text-balance sm:text-base">
+                            {item.detail}
+                          </h2>
+                          <div aria-hidden="true" className="mt-3 h-0.5 w-8 rounded-full bg-primary/35" />
+                        </div>
                       </div>
-                    </div>
-                  </article>
+                    </article>
                   )
                 })}
               </div>
